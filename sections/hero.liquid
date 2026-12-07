@@ -12,7 +12,7 @@
     {% if section.settings.image != blank %}
       {{ section.settings.image | image_url: width: 1800 | image_tag: widths: '600, 900, 1200, 1600, 1800', sizes: '(min-width: 701px) 52vw, 100vw', alt: section.settings.image.alt | default: shop.name }}
     {% else %}
-      <img src="{{ 'watturban-hero1.webp' | asset_url }}" alt="Trottinette électrique illustrant l’univers urbain WattUrban" width="1400" height="1200" loading="eager">
+      <img src="{{ 'watturban-hero.webp' | asset_url }}" alt="Trottinette électrique illustrant l’univers urbain WattUrban" width="1400" height="1200" loading="eager">
     {% endif %}
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="hero__stamp" aria-hidden="true">en route<br>vers la ville<b>✳</b></div>
