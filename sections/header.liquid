@@ -11,16 +11,21 @@
         <span class="brand__word">Watt<span>Urban</span><b>.</b></span>
       {% endif %}
     </a>
+    {% assign accessories_collection = collections['electric-scooter-accessories'] %}
+    {% assign nav_models_url = routes.all_products_collection_url %}
+    {% assign nav_contact_url = pages['contact'].url | default: '/pages/contact' %}
+    {% assign nav_accessories_url = '/collections/electric-scooter-accessories' %}
+    {% if accessories_collection != blank %}{% assign nav_accessories_url = accessories_collection.url %}{% endif %}
+    {% for link in section.settings.menu.links %}
+      {% assign nav_title = link.title | downcase %}
+      {% if nav_title == 'catalogue' or nav_title == 'nos modèles' %}{% assign nav_models_url = link.url %}{% endif %}
+      {% if nav_title contains 'contact' or link.url contains 'contact' %}{% assign nav_contact_url = link.url %}{% endif %}
+    {% endfor %}
     <nav class="header__nav" aria-label="Navigation principale">
-      {% assign accessories_collection = collections['electric-scooter-accessories'] %}
-      {% assign has_accessories_link = false %}
-      {% for link in section.settings.menu.links %}
-        {% assign nav_title = link.title | downcase %}
-        {% if nav_title == 'nos accessoires' or link.url contains 'electric-scooter-accessories' %}{% assign has_accessories_link = true %}{% endif %}
-        {% if nav_title == 'catalogue' %}<a href="{{ link.url }}">Nos Modèles</a>{% else %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
-      {% endfor %}
-      {% if has_accessories_link == false and accessories_collection != blank %}<a href="{{ accessories_collection.url }}">Nos Accessoires</a>{% endif %}
-      {% if section.settings.menu == blank %}<a href="{{ routes.all_products_collection_url }}">La boutique</a><a href="{{ routes.search_url }}">Recherche</a>{% endif %}
+      <a href="{{ routes.root_url }}">Accueil</a>
+      <a href="{{ nav_models_url }}">Nos Modèles</a>
+      <a href="{{ nav_accessories_url }}">Nos Accessoires</a>
+      <a href="{{ nav_contact_url }}">Contact</a>
     </nav>
     <div class="header__tools">
       {% if section.settings.show_search %}<a class="header__action" href="{{ routes.search_url }}" aria-label="{{ 'general.search.title' | t }}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.7" stroke="currentColor" stroke-width="1.6"/><path d="m16 16 4.4 4.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span class="header__action--label">Recherche</span></a>{% endif %}
@@ -29,15 +34,10 @@
     </div>
   </div>
   <nav id="MobileMenu" class="page-width mobile-menu" data-mobile-menu hidden aria-label="Navigation mobile">
-    {% assign accessories_collection = collections['electric-scooter-accessories'] %}
-    {% assign has_accessories_link = false %}
-    {% for link in section.settings.menu.links %}
-      {% assign nav_title = link.title | downcase %}
-      {% if nav_title == 'nos accessoires' or link.url contains 'electric-scooter-accessories' %}{% assign has_accessories_link = true %}{% endif %}
-      {% if nav_title == 'catalogue' %}<a href="{{ link.url }}">Nos Modèles</a>{% else %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
-    {% endfor %}
-    {% if has_accessories_link == false and accessories_collection != blank %}<a href="{{ accessories_collection.url }}">Nos Accessoires</a>{% endif %}
-    {% if section.settings.menu == blank %}<a href="{{ routes.all_products_collection_url }}">La boutique</a><a href="{{ routes.search_url }}">Recherche</a>{% endif %}
+    <a href="{{ routes.root_url }}">Accueil</a>
+    <a href="{{ nav_models_url }}">Nos Modèles</a>
+    <a href="{{ nav_accessories_url }}">Nos Accessoires</a>
+    <a href="{{ nav_contact_url }}">Contact</a>
   </nav>
 </header>
 {% schema %}
