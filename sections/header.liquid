@@ -12,7 +12,14 @@
       {% endif %}
     </a>
     <nav class="header__nav" aria-label="Navigation principale">
-      {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+      {% assign accessories_collection = collections['electric-scooter-accessories'] %}
+      {% assign has_accessories_link = false %}
+      {% for link in section.settings.menu.links %}
+        {% assign nav_title = link.title | downcase %}
+        {% if nav_title == 'nos accessoires' or link.url contains 'electric-scooter-accessories' %}{% assign has_accessories_link = true %}{% endif %}
+        {% if nav_title == 'catalogue' %}<a href="{{ link.url }}">Nos Modèles</a>{% else %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
+      {% endfor %}
+      {% if has_accessories_link == false and accessories_collection != blank %}<a href="{{ accessories_collection.url }}">Nos Accessoires</a>{% endif %}
       {% if section.settings.menu == blank %}<a href="{{ routes.all_products_collection_url }}">La boutique</a><a href="{{ routes.search_url }}">Recherche</a>{% endif %}
     </nav>
     <div class="header__tools">
@@ -22,7 +29,14 @@
     </div>
   </div>
   <nav id="MobileMenu" class="page-width mobile-menu" data-mobile-menu hidden aria-label="Navigation mobile">
-    {% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}
+    {% assign accessories_collection = collections['electric-scooter-accessories'] %}
+    {% assign has_accessories_link = false %}
+    {% for link in section.settings.menu.links %}
+      {% assign nav_title = link.title | downcase %}
+      {% if nav_title == 'nos accessoires' or link.url contains 'electric-scooter-accessories' %}{% assign has_accessories_link = true %}{% endif %}
+      {% if nav_title == 'catalogue' %}<a href="{{ link.url }}">Nos Modèles</a>{% else %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endif %}
+    {% endfor %}
+    {% if has_accessories_link == false and accessories_collection != blank %}<a href="{{ accessories_collection.url }}">Nos Accessoires</a>{% endif %}
     {% if section.settings.menu == blank %}<a href="{{ routes.all_products_collection_url }}">La boutique</a><a href="{{ routes.search_url }}">Recherche</a>{% endif %}
   </nav>
 </header>
