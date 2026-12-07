@@ -1,0 +1,44 @@
+<footer class="footer">
+  <div class="page-width footer__top">
+    <div>
+      <a class="brand" href="{{ routes.root_url }}" aria-label="{{ shop.name | escape }} — accueil">
+        <span class="brand__mark" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none"><path d="M13.2 2 5.5 13.2h5.3L9.9 22l8.6-12h-5.7L13.2 2Z" fill="currentColor"/></svg></span><span class="brand__word">Watt<span>Urban</span><b>.</b></span>
+      </a>
+      <p class="rte">La mobilité, à votre rythme.</p>
+    </div>
+    <div class="footer__newsletter">
+      <h2>{{ section.settings.newsletter_heading | escape }}</h2>
+      <p>{{ section.settings.newsletter_text | escape }}</p>
+      {% form 'customer', id: 'FooterNewsletterForm', class: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <label class="visually-hidden" for="FooterNewsletterEmail">{{ 'newsletter.email' | t }}</label>
+        <input id="FooterNewsletterEmail" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'newsletter.email' | t }}" required>
+        <label class="newsletter-consent"><input type="checkbox" name="contact[accepts_marketing]" value="true" required><span>{{ 'newsletter.consent' | t }}</span></label>
+        <button class="button" type="submit">{{ 'newsletter.submit' | t }}</button>
+        {% if form.posted_successfully? %}<p class="form-status" role="status">{{ 'newsletter.success' | t }}</p>{% endif %}
+        {% if form.errors %}<p class="form-status form-status--error" role="alert">{{ 'newsletter.error' | t }}</p>{% endif %}
+      {% endform %}
+    </div>
+  </div>
+  <div class="page-width footer__bottom">
+    <span>© {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</span>
+    <div class="footer__links">
+      {% if section.settings.menu != blank %}{% for link in section.settings.menu.links %}<a href="{{ link.url }}">{{ link.title | escape }}</a>{% endfor %}{% endif %}
+      {% if shop.policies.privacy_policy != blank %}<a href="{{ shop.policies.privacy_policy.url }}">Confidentialité</a>{% endif %}
+      {% if shop.policies.terms_of_service != blank %}<a href="{{ shop.policies.terms_of_service.url }}">Conditions de service</a>{% endif %}
+      {% if shop.policies.refund_policy != blank %}<a href="{{ shop.policies.refund_policy.url }}">Retours et remboursements</a>{% endif %}
+      {% if shop.policies.shipping_policy != blank %}<a href="{{ shop.policies.shipping_policy.url }}">Livraison</a>{% endif %}
+      {% if shop.email != blank %}<a href="mailto:{{ shop.email | escape }}">Contact</a>{% endif %}
+    </div>
+  </div>
+</footer>
+{% schema %}
+{
+  "name": "Pied de page",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu pied de page" },
+    { "type": "text", "id": "newsletter_heading", "label": "Titre newsletter", "default": "La ville bouge. Restez informé." },
+    { "type": "textarea", "id": "newsletter_text", "label": "Texte newsletter", "default": "Les nouveautés WattUrban et les prochaines offres, directement dans votre boîte mail." }
+  ]
+}
+{% endschema %}

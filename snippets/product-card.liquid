@@ -1,0 +1,11 @@
+<article class="product-card">
+  <a class="product-card__image" href="{{ product.url }}">
+    {% if product.featured_image != blank %}{{ product.featured_image | image_url: width: 900 | image_tag: widths: '300, 450, 600, 900', sizes: '(min-width: 701px) 25vw, 50vw', loading: 'lazy', alt: product.featured_image.alt | default: product.title }}{% endif %}
+    {% if product.available == false %}<span class="product-card__badge">{{ 'products.sold_out' | t }}</span>{% elsif product.compare_at_price > product.price %}<span class="product-card__badge">{{ 'products.sale' | t }}</span>{% endif %}
+  </a>
+  <div class="product-card__info">
+    {% if product.vendor != blank %}<p class="product-card__vendor">{{ product.vendor | escape }}</p>{% endif %}
+    <h3 class="product-card__title"><a href="{{ product.url }}">{{ product.title | escape }}</a></h3>
+    <div class="product-card__price">{% render 'price', product: product %}</div>
+  </div>
+</article>

@@ -1,0 +1,9 @@
+{% form 'customer', id: form_id, class: 'newsletter-form' %}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+  <label class="visually-hidden" for="{{ form_id }}-email">{{ 'newsletter.email' | t }}</label>
+  <input id="{{ form_id }}-email" type="email" name="contact[email]" autocomplete="email" placeholder="{{ 'newsletter.email' | t }}" required>
+  <label class="newsletter-consent" for="{{ form_id }}-consent"><input id="{{ form_id }}-consent" type="checkbox" name="contact[accepts_marketing]" value="true" required><span>{{ 'newsletter.consent' | t }}</span></label>
+  <button class="button" type="submit">{{ 'newsletter.submit' | t }}</button>
+  {% if form.posted_successfully? %}<p class="form-status" role="status">{{ 'newsletter.success' | t }}</p>{% endif %}
+  {% if form.errors %}<p class="form-status form-status--error" role="alert">{{ 'newsletter.error' | t }}</p>{% endif %}
+{% endform %}

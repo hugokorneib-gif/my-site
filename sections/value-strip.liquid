@@ -1,0 +1,12 @@
+<div class="value-strip" aria-label="{{ section.settings.accessibility_label | escape }}">
+  {% for block in section.blocks %}<span {{ block.shopify_attributes }}>{{ block.settings.text | escape }}</span>{% endfor %}
+</div>
+{% schema %}
+{
+  "name": "Bandeau de messages",
+  "settings": [{ "type": "text", "id": "accessibility_label", "label": "Description accessible", "default": "L’univers WattUrban" }],
+  "blocks": [{ "type": "message", "name": "Message", "settings": [{ "type": "text", "id": "text", "label": "Texte", "default": "Mobilité électrique à votre rythme" }] }],
+  "max_blocks": 4,
+  "presets": [{ "name": "Bandeau de messages", "blocks": [{ "type": "message" }, { "type": "message", "settings": { "text": "Accessoires de mobilité" } }, { "type": "message", "settings": { "text": "Le style urbain WattUrban" } }] }]
+}
+{% endschema %}

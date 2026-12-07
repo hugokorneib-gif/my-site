@@ -1,0 +1,14 @@
+{% if settings.promo_enabled %}
+  <div class="announcement" data-promo-expiry="{{ settings.promo_ends_at | escape }}">
+    <span class="announcement__mark" aria-hidden="true">✳</span>
+    <span>Offre de bienvenue : −5 % avec <strong>{{ settings.promo_code | escape }}</strong> — réservée aux nouveaux clients éligibles.</span>
+    <a href="{{ routes.root_url }}discount/{{ settings.promo_code | url_encode }}?redirect=%2Fcollections%2Fall">En profiter</a>
+  </div>
+{% endif %}
+{% schema %}
+{
+  "name": "Bandeau d’annonce",
+  "settings": [],
+  "presets": [{ "name": "Bandeau d’annonce" }]
+}
+{% endschema %}

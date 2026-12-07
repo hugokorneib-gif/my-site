@@ -1,0 +1,15 @@
+{
+  "sections": {
+    "main": {
+      "type": "explore-collections",
+      "blocks": {
+        "scooters": { "type": "collection", "settings": { "title": "Trottinettes électriques" } },
+        "accessories": { "type": "collection", "settings": { "title": "Accessoires de mobilité" } },
+        "all": { "type": "collection", "settings": { "title": "Toute la boutique" } }
+      },
+      "block_order": ["scooters", "accessories", "all"],
+      "settings": { "eyebrow": "WattUrban · explorer", "heading": "Nos collections", "heading_emphasis": "pour la ville." }
+    }
+  },
+  "order": ["main"]
+}

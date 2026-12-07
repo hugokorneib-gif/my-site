@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "hero": { "type": "hero", "settings": {} },
+    "values": { "type": "value-strip", "blocks": { "value1": { "type": "message", "settings": { "text": "La mobilité à votre rythme" } }, "value2": { "type": "message", "settings": { "text": "Des trajets plus libres" } }, "value3": { "type": "message", "settings": { "text": "L’esprit WattUrban" } } }, "block_order": ["value1", "value2", "value3"], "settings": {} },
+    "collections": { "type": "explore-collections", "settings": {} },
+    "featured": { "type": "featured-collection", "settings": {} },
+    "promo": { "type": "promo-offer", "settings": {} }
+  },
+  "order": ["hero", "values", "collections", "featured", "promo"]
+}

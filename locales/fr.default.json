@@ -1,0 +1,21 @@
+{
+  "accessibility": { "skip_to_content": "Passer au contenu", "close": "Fermer", "menu": "Ouvrir le menu" },
+  "general": {
+    "pagination": { "page": "Page {{ number }}" },
+    "search": { "title": "Recherche", "placeholder": "Que recherchez-vous ?", "submit": "Rechercher", "results": "{{ count }} résultat(s) pour « {{ terms }} »", "no_results": "Aucun résultat pour « {{ terms }} ». Essayez un autre mot-clé." },
+    "continue_shopping": "Continuer mes achats",
+    "view_all": "Voir toute la sélection"
+  },
+  "products": {
+    "add_to_cart": "Ajouter au panier", "sold_out": "Épuisé", "unavailable": "Indisponible", "quantity": "Quantité", "choose_option": "Choisir une option", "from_price": "À partir de {{ price }}", "sale": "En promotion", "regular_price": "Prix normal", "description": "Description du produit"
+  },
+  "collections": { "all_products": "Toute la sélection", "empty": "Aucun article n’est disponible pour le moment.", "sort_by": "Trier par", "products_count": "{{ count }} articles" },
+  "cart": {
+    "title": "Votre panier", "empty": "Votre panier est encore vide.", "remove": "Retirer", "update": "Mettre à jour le panier", "subtotal": "Sous-total", "checkout": "Passer au paiement", "note": "Note pour la commande", "shipping_note": "Les frais de livraison et les taxes sont calculés au paiement.", "promo_title": "Votre cadeau de Noël mérite son −5 %.", "promo_text": "Si vous êtes éligible, utilisez le code {{ code }} pour votre premier achat avant le 25 décembre 2026.", "newsletter_title": "Restons en mouvement.", "newsletter_text": "Recevez les nouveautés WattUrban et les prochaines offres par e-mail.", "newsletter_email": "Votre adresse e-mail", "newsletter_consent": "J’accepte de recevoir la newsletter WattUrban par e-mail. Je pourrai me désinscrire à tout moment.", "newsletter_submit": "M’inscrire", "newsletter_success": "Merci, votre inscription est enregistrée.", "newsletter_error": "Vérifiez votre adresse e-mail puis réessayez."
+  },
+  "newsletter": { "title": "La ville bouge. Restez informé.", "text": "Les nouveautés WattUrban et les offres à venir, directement dans votre boîte mail.", "email": "Votre adresse e-mail", "consent": "J’accepte de recevoir la newsletter WattUrban par e-mail. Je pourrai me désinscrire à tout moment.", "submit": "M’inscrire", "success": "Merci, votre inscription est enregistrée.", "error": "Vérifiez votre adresse e-mail puis réessayez." },
+  "customer": { "account": "Mon compte", "sign_in": "Se connecter", "register": "Créer un compte", "email": "E-mail", "password": "Mot de passe" },
+  "contact": { "title": "Une question ?", "name": "Nom", "email": "E-mail", "message": "Votre message", "submit": "Envoyer", "success": "Merci, votre message a bien été envoyé." },
+  "blog": { "read_more": "Lire l’article", "published_at": "Publié le {{ date }}", "empty": "Aucun article pour le moment." },
+  "404": { "title": "Cette page a pris un autre chemin.", "text": "La page demandée n’est pas disponible. Repartons vers la boutique.", "button": "Retour à l’accueil" }
+}

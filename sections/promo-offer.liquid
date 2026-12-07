@@ -1,0 +1,24 @@
+{% if settings.promo_enabled %}
+  <section class="page-width promo-panel" data-promo-expiry="{{ settings.promo_ends_at | escape }}">
+    <div class="promo-panel__copy">
+      <p class="eyebrow">L’offre de bienvenue · Noël</p>
+      <h2>5 % pour<br><em>votre premier achat.</em></h2>
+      <p>Le code est réservé aux nouveaux clients qui n’ont pas encore passé commande. Une utilisation par client, sans cumul avec d’autres remises.</p>
+      <div class="promo-code">
+        <div><small>VOTRE CODE</small><strong>{{ settings.promo_code | escape }}</strong></div>
+        <button type="button" data-copy-code="{{ settings.promo_code | escape }}">Copier</button>
+      </div>
+      <p class="promo-terms">5 % sur la boutique · nouveaux clients sans commande antérieure · une utilisation par client · non cumulable · jusqu’au 25 décembre 2026 à 23 h 59, heure de Paris.</p>
+      <a class="button" href="{{ routes.root_url }}discount/{{ settings.promo_code | url_encode }}?redirect=%2Fcollections%2Fall">En profiter en boutique <span aria-hidden="true">↗</span></a>
+    </div>
+    <aside class="promo-side" aria-label="Compte à rebours de l’offre">
+      <p class="eyebrow">À ne pas manquer</p>
+      <h3>Votre cadeau de Noël mérite son −5 %.</h3>
+      <p>Avant de finaliser votre panier, vérifiez que le code est appliqué et que vous remplissez les conditions.</p>
+      <div class="promo-countdown" data-countdown hidden><span data-countdown-value></span></div>
+    </aside>
+  </section>
+{% endif %}
+{% schema %}
+{ "name": "Offre de bienvenue", "settings": [], "presets": [{ "name": "Offre de bienvenue" }] }
+{% endschema %}

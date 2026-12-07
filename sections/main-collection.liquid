@@ -1,0 +1,11 @@
+<div class="page-width">
+  <header class="page-heading"><p class="eyebrow">WattUrban · la boutique</p><h1>{{ collection.title | escape }}</h1>{% if collection.description != blank %}<div class="rte">{{ collection.description }}</div>{% endif %}</header>
+  {% paginate collection.products by section.settings.products_per_page %}
+    <div class="collection-toolbar"><span>{{ 'collections.products_count' | t: count: collection.products_count }}</span>
+      <form method="get"><label for="SortBy">{{ 'collections.sort_by' | t }}</label> <select id="SortBy" name="sort_by" onchange="this.form.submit()">{% assign sort_by = collection.sort_by | default: collection.default_sort_by %}{% for option in collection.sort_options %}<option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>{% endfor %}</select></form>
+    </div>
+    {% if collection.products_count > 0 %}<div class="product-grid">{% for product in collection.products %}{% render 'product-card', product: product %}{% endfor %}</div>{% else %}<div class="empty-state"><h2>{{ 'collections.empty' | t }}</h2><p>Les articles de cette collection apparaîtront ici dès leur publication dans Shopify.</p></div>{% endif %}
+    {% if paginate.pages > 1 %}<nav class="pagination" aria-label="Pagination">{% if paginate.previous %}<a href="{{ paginate.previous.url }}" aria-label="Page précédente">←</a>{% endif %}{% for part in paginate.parts %}{% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% else %}<span{% if part.title == paginate.current_page %} class="current" aria-current="page"{% endif %}>{{ part.title }}</span>{% endif %}{% endfor %}{% if paginate.next %}<a href="{{ paginate.next.url }}" aria-label="Page suivante">→</a>{% endif %}</nav>{% endif %}
+  {% endpaginate %}
+</div>
+{% schema %}{"name":"Collection principale","settings":[{"type":"range","id":"products_per_page","min":4,"max":48,"step":4,"label":"Produits par page","default":16}]}{% endschema %}

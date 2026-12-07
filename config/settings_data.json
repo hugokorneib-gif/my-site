@@ -1,0 +1,30 @@
+{
+  "current": {
+    "color_ink": "#1e2623",
+    "color_forest": "#23372f",
+    "color_forest_light": "#4d6950",
+    "color_paper": "#f4f4ed",
+    "color_surface": "#e8eae1",
+    "color_accent": "#c8e36a",
+    "color_muted": "#72786f",
+    "promo_code": "WATTNOEL5",
+    "promo_enabled": true,
+    "promo_ends_at": "2026-12-25T23:59:59+01:00",
+    "show_currency_code": false
+  },
+  "presets": {
+    "WattUrban": {
+      "color_ink": "#1e2623",
+      "color_forest": "#23372f",
+      "color_forest_light": "#4d6950",
+      "color_paper": "#f4f4ed",
+      "color_surface": "#e8eae1",
+      "color_accent": "#c8e36a",
+      "color_muted": "#72786f",
+      "promo_code": "WATTNOEL5",
+      "promo_enabled": true,
+      "promo_ends_at": "2026-12-25T23:59:59+01:00",
+      "show_currency_code": false
+    }
+  }
+}

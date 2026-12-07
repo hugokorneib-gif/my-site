@@ -1,0 +1,25 @@
+<div class="page-width">
+  <header class="page-heading"><p class="eyebrow">WattUrban · votre sélection</p><h1>{{ 'cart.title' | t }}</h1></header>
+  {% if cart.item_count == 0 %}
+    <div class="empty-state"><h2>{{ 'cart.empty' | t }}</h2><a class="button" href="{{ routes.all_products_collection_url }}">{{ 'general.continue_shopping' | t }}</a></div>
+  {% else %}
+    <form action="{{ routes.cart_url }}" method="post" id="CartForm">
+      <div class="cart-layout">
+        <div class="cart-items">{% for item in cart.items %}<article class="cart-item">
+          <a href="{{ item.url }}">{% if item.image %}{{ item.image | image_url: width: 260 | image_tag: class: 'cart-item__image', widths: '110, 220, 260', alt: item.image.alt | default: item.product.title }}{% endif %}</a>
+          <div><a class="cart-item__title" href="{{ item.url }}">{{ item.product.title | escape }}</a>{% unless item.product.has_only_default_variant %}<p class="cart-item__meta">{{ item.variant.title | escape }}</p>{% endunless %}{% if item.properties.size > 0 %}{% for property in item.properties %}{% assign property_first_char = property.first | slice: 0 %}{% unless property.last == blank or property_first_char == '_' %}<p class="cart-item__meta">{{ property.first | escape }}: {{ property.last | escape }}</p>{% endunless %}{% endfor %}{% endif %}<div class="cart-item__controls"><label class="visually-hidden" for="Quantity-{{ item.key }}">{{ 'products.quantity' | t }}</label><input class="quantity-input" id="Quantity-{{ item.key }}" type="number" name="updates[]" value="{{ item.quantity }}" min="0"><a class="text-link" href="{{ item.url_to_remove }}">{{ 'cart.remove' | t }}</a></div></div>
+          <div class="cart-item__price">{{ item.final_line_price | money }}</div>
+        </article>{% endfor %}<button class="text-link" type="submit" name="update">{{ 'cart.update' | t }}</button></div>
+        <aside class="cart-summary"><h2>Récapitulatif</h2>
+          {% if settings.promo_enabled %}<div class="cart-promo-reminder" data-promo-expiry="{{ settings.promo_ends_at | escape }}"><strong>{{ 'cart.promo_title' | t }}</strong><br>{{ 'cart.promo_text' | t: code: settings.promo_code }}<br><a class="button button--light" href="{{ routes.root_url }}discount/{{ settings.promo_code | url_encode }}?redirect=%2Fcart">Appliquer {{ settings.promo_code | escape }}</a></div>{% endif %}
+          <div class="cart-summary__row"><span>{{ 'cart.subtotal' | t }}</span><strong>{{ cart.items_subtotal_price | money }}</strong></div>
+          {% if cart.total_discount > 0 %}<div class="cart-summary__row"><span>Remises</span><strong>−{{ cart.total_discount | money }}</strong></div>{% endif %}
+          <div class="cart-summary__row"><span>Total estimé</span><strong>{{ cart.total_price | money }}</strong></div>
+          <p class="cart-summary__note">{{ 'cart.shipping_note' | t }}</p><button class="button" type="submit" name="checkout">{{ 'cart.checkout' | t }} <span aria-hidden="true">→</span></button>
+        </aside>
+      </div>
+    </form>
+    <section class="cart-newsletter"><div><h2>{{ 'cart.newsletter_title' | t }}</h2><p>{{ 'cart.newsletter_text' | t }}</p><p>Inscription facultative. La case de consentement n’est pas cochée à l’avance.</p></div><div>{% render 'newsletter-form', form_id: 'CartNewsletterForm' %}</div></section>
+  {% endif %}
+</div>
+{% schema %}{"name":"Panier principal","settings":[]}{% endschema %}
