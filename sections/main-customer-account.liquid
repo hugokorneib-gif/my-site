@@ -1,0 +1,9 @@
+<section class="page-width section">
+  <header class="page-heading customer-account__heading"><div><p class="eyebrow">WattUrban · votre espace</p><h1>Bonjour {{ customer.first_name | default: customer.name | escape }}</h1><p class="customer-auth__intro">Retrouvez ici les informations de votre compte et l’historique de vos commandes.</p></div><nav class="customer-auth__links" aria-label="Navigation de compte"><a href="{{ routes.account_logout_url }}">Se déconnecter</a></nav></header>
+  <h2>Mes commandes</h2>
+  {% paginate customer.orders by 10 %}
+    {% if customer.orders.size > 0 %}<div class="rte"><table class="customer-account__table"><thead><tr><th>Commande</th><th>Date</th><th>État du paiement</th><th>État de livraison</th><th>Total</th></tr></thead><tbody>{% for order in customer.orders %}<tr><td><a href="{{ order.customer_url }}">{{ order.name | escape }}</a></td><td>{{ order.created_at | date: '%d/%m/%Y' }}</td><td>{{ order.financial_status_label | escape }}</td><td>{{ order.fulfillment_status_label | default: '—' | escape }}</td><td>{{ order.total_price | money }}</td></tr>{% endfor %}</tbody></table></div>{% else %}<div class="empty-state"><h3>Aucune commande pour le moment.</h3><p>Vos prochaines commandes apparaîtront ici.</p><a class="button" href="{{ routes.all_products_collection_url }}">Découvrir la boutique</a></div>{% endif %}
+    {% if paginate.pages > 1 %}<nav class="pagination" aria-label="Pagination">{% if paginate.previous %}<a href="{{ paginate.previous.url }}">←</a>{% endif %}{% for part in paginate.parts %}{% if part.is_link %}<a href="{{ part.url }}">{{ part.title }}</a>{% else %}<span{% if part.title == paginate.current_page %} class="current" aria-current="page"{% endif %}>{{ part.title }}</span>{% endif %}{% endfor %}{% if paginate.next %}<a href="{{ paginate.next.url }}">→</a>{% endif %}</nav>{% endif %}
+  {% endpaginate %}
+</section>
+{% schema %}{"name":"Compte client","settings":[]}{% endschema %}

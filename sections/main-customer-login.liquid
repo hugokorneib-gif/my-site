@@ -1,0 +1,24 @@
+<section class="page-width section customer-auth">
+  <div class="customer-auth__card">
+    <p class="eyebrow">WattUrban · votre espace</p>
+    <h1>Connexion</h1>
+    <p class="customer-auth__intro">Connectez-vous pour retrouver vos commandes et gérer les informations de votre compte.</p>
+    {% form 'customer_login', id: 'CustomerLoginForm', class: 'customer-auth__form' %}
+      {% if form.errors %}<div class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+      <div class="field"><label for="CustomerEmail">{{ 'customer.email' | t }}</label><input id="CustomerEmail" type="email" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" value="{{ form.email | escape }}" required></div>
+      <div class="field"><label for="CustomerPassword">{{ 'customer.password' | t }}</label><input id="CustomerPassword" type="password" name="customer[password]" autocomplete="current-password" required></div>
+      <button class="button" type="submit">{{ 'customer.sign_in' | t }} <span aria-hidden="true">→</span></button>
+    {% endform %}
+    <details class="customer-auth__recover" id="recover">
+      <summary>Mot de passe oublié ?</summary>
+      {% form 'recover_customer_password', id: 'RecoverCustomerPassword', class: 'customer-auth__form' %}
+        {% if form.posted_successfully? %}<p class="form-status" role="status">Nous vous avons envoyé un lien de récupération si un compte correspond à cette adresse.</p>{% endif %}
+        {% if form.errors %}<div class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+        <div class="field"><label for="RecoverEmail">{{ 'customer.email' | t }}</label><input id="RecoverEmail" type="email" name="email" autocomplete="email" required></div>
+        <button class="button" type="submit">Envoyer le lien de récupération</button>
+      {% endform %}
+    </details>
+    <nav class="customer-auth__links" aria-label="Options de compte"><a href="{{ routes.account_register_url }}">Créer un compte</a><a href="{{ routes.all_products_collection_url }}">Découvrir la boutique</a></nav>
+  </div>
+</section>
+{% schema %}{"name":"Connexion client","settings":[]}{% endschema %}

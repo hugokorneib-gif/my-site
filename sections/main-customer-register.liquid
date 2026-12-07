@@ -1,0 +1,17 @@
+<section class="page-width section customer-auth">
+  <div class="customer-auth__card">
+    <p class="eyebrow">WattUrban · votre espace</p>
+    <h1>Créer un compte</h1>
+    <p class="customer-auth__intro">Créez votre espace WattUrban pour retrouver vos commandes et gérer vos informations.</p>
+    {% form 'create_customer', id: 'CreateCustomerForm', class: 'customer-auth__form' %}
+      {% if form.errors %}<div class="form-status form-status--error" role="alert">{{ form.errors | default_errors }}</div>{% endif %}
+      <div class="field"><label for="CustomerFirstName">Prénom</label><input id="CustomerFirstName" type="text" name="customer[first_name]" autocomplete="given-name" value="{{ form.first_name | escape }}" required></div>
+      <div class="field"><label for="CustomerLastName">Nom</label><input id="CustomerLastName" type="text" name="customer[last_name]" autocomplete="family-name" value="{{ form.last_name | escape }}" required></div>
+      <div class="field"><label for="RegisterCustomerEmail">{{ 'customer.email' | t }}</label><input id="RegisterCustomerEmail" type="email" name="customer[email]" autocomplete="email" autocorrect="off" autocapitalize="off" value="{{ form.email | escape }}" required></div>
+      <div class="field"><label for="RegisterCustomerPassword">{{ 'customer.password' | t }}</label><input id="RegisterCustomerPassword" type="password" name="customer[password]" autocomplete="new-password" required></div>
+      <button class="button" type="submit">{{ 'customer.register' | t }} <span aria-hidden="true">→</span></button>
+    {% endform %}
+    <nav class="customer-auth__links" aria-label="Options de compte"><a href="{{ routes.account_login_url }}">J’ai déjà un compte — me connecter</a><a href="{{ routes.all_products_collection_url }}">Continuer la visite</a></nav>
+  </div>
+</section>
+{% schema %}{"name":"Création de compte","settings":[]}{% endschema %}
