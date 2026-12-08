@@ -12,13 +12,14 @@
       {% endif %}
     </a>
     {% assign accessories_collection = collections['electric-scooter-accessories'] %}
+    {% assign models_collection = collections['nos-modeles'] %}
     {% assign nav_models_url = routes.all_products_collection_url %}
+    {% if models_collection != blank %}{% assign nav_models_url = models_collection.url %}{% endif %}
     {% assign nav_contact_url = pages['contact'].url | default: '/pages/contact' %}
     {% assign nav_accessories_url = '/collections/electric-scooter-accessories' %}
     {% if accessories_collection != blank %}{% assign nav_accessories_url = accessories_collection.url %}{% endif %}
     {% for link in section.settings.menu.links %}
       {% assign nav_title = link.title | downcase %}
-      {% if nav_title == 'catalogue' or nav_title == 'nos modèles' %}{% assign nav_models_url = link.url %}{% endif %}
       {% if nav_title contains 'contact' or link.url contains 'contact' %}{% assign nav_contact_url = link.url %}{% endif %}
     {% endfor %}
     <nav class="header__nav" aria-label="Navigation principale">
