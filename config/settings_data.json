@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "current": {
     "color_ink": "#1e2623",
@@ -10,7 +19,28 @@
     "promo_code": "WATTNOEL5",
     "promo_enabled": true,
     "promo_ends_at": "2026-12-25T23:59:59+01:00",
-    "show_currency_code": false
+    "show_currency_code": false,
+    "content_for_index": [],
+    "blocks": {
+      "8813061279672126719": {
+        "type": "shopify://apps/nighttheme/blocks/darkmode/f0d9e65a-cbab-4d1e-9b9d-124df5b14a95",
+        "disabled": false,
+        "settings": {
+          "button_location": "topRight",
+          "distance_horizontal": 10,
+          "distance_vertical": 10,
+          "icon_size": 20,
+          "switcher_style": "default",
+          "button_color": "#000000",
+          "show_auto_option": true,
+          "enable_mobile_config": false,
+          "mobile_button_location": "topRight",
+          "mobile_distance_horizontal": 10,
+          "mobile_distance_vertical": 10,
+          "mobile_icon_size": 20
+        }
+      }
+    }
   },
   "presets": {
     "WattUrban": {
